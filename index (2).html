@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المكتب الاستشاري للمراجعة والمحاسبة | عمرو قطب</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0f2c4e;
+            --primary-light: #1a4a7a;
+            --accent: #c9a84c;
+            --accent-light: #e0c878;
+            --dark: #071a2e;
+            --light: #f8fafc;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --white: #ffffff;
+            --success: #10b981;
+            --transition: all 0.3s ease;
+        }
+        body { font-family: 'Cairo', sans-serif; background: var(--light); color: var(--text); overflow-x: hidden; line-height: 1.7; }
+        html { scroll-behavior: smooth; }
+
+        .preloader { position: fixed; inset: 0; z-index: 9999; background: var(--primary); display: flex; align-items: center; justify-content: center; transition: opacity 0.5s, visibility 0.5s; }
+        .preloader.hidden { opacity: 0; visibility: hidden; }
+        .preloader-content { text-align: center; }
+        .preloader-logo { width: 60px; height: 60px; margin: 0 auto 1rem; animation: pulse 1.5s infinite; }
+        .preloader-logo svg { width: 100%; height: 100%; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .preloader-text { color: var(--white); font-size: 0.9rem; font-weight: 700; }
+
+        .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 0.6rem 5%; background: rgba(15, 44, 78, 0.95); backdrop-filter: blur(15px); box-shadow: 0 2px 20px rgba(0,0,0,0.1); }
+        .nav-container { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .logo { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+        .logo-icon { width: 40px; height: 40px; }
+        .logo-icon svg { width: 100%; height: 100%; }
+        .logo-text { display: flex; flex-direction: column; }
+        .logo-name { font-size: 0.95rem; font-weight: 800; color: var(--white); line-height: 1.2; }
+        .logo-sub { font-size: 0.55rem; color: var(--accent-light); letter-spacing: 1px; font-weight: 500; }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+        .nav-links a { color: rgba(255,255,255,0.9); text-decoration: none; font-weight: 600; font-size: 0.82rem; transition: var(--transition); padding: 0.3rem 0; }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-cta { background: var(--accent); color: var(--primary) !important; padding: 0.5rem 1.4rem !important; border-radius: 50px; font-weight: 700 !important; transition: var(--transition); }
+        .nav-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
+        .mobile-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.3rem; cursor: pointer; }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop') center/cover; }
+        .hero-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,44,78,0.92) 0%, rgba(7,26,46,0.85) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 800px; margin: 0 auto; padding: 100px 5% 60px; text-align: center; }
+        .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.3); padding: 0.4rem 1.2rem; border-radius: 50px; margin-bottom: 1.5rem; color: var(--accent-light); font-size: 0.8rem; font-weight: 600; }
+        .hero-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; color: var(--white); line-height: 1.2; margin-bottom: 1rem; }
+        .hero-title .highlight { color: var(--accent); }
+        .hero-desc { font-size: 1rem; color: rgba(255,255,255,0.8); max-width: 500px; margin: 0 auto 1.5rem; line-height: 1.8; }
+        .hero-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+        .btn { padding: 0.8rem 2rem; border-radius: 50px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: var(--transition); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; border: none; font-family: 'Cairo', sans-serif; }
+        .btn-primary { background: var(--accent); color: var(--primary); }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+        .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.3); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .hero-stats { display: flex; gap: 2rem; justify-content: center; margin-top: 2.5rem; flex-wrap: wrap; }
+        .stat-item { text-align: center; }
+        .stat-num { font-size: 1.8rem; font-weight: 900; color: var(--accent); }
+        .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
+
+        .section { padding: 4rem 5%; position: relative; }
+        .section-header { text-align: center; max-width: 600px; margin: 0 auto 2.5rem; position: relative; z-index: 2; }
+        .section-label { display: inline-block; color: var(--accent); font-weight: 700; font-size: 0.75rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .section-title { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 800; color: var(--primary); margin-bottom: 0.5rem; }
+        .section-desc { color: var(--text-light); font-size: 0.95rem; line-height: 1.7; }
+
+        .about { background: var(--white); position: relative; overflow: hidden; }
+        .about-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .about .section-header, .about .about-content { position: relative; z-index: 2; }
+        .about-content { max-width: 700px; margin: 0 auto; text-align: center; }
+        .about-content p { color: var(--text-light); font-size: 0.95rem; line-height: 1.9; margin-bottom: 1rem; }
+        .about-founder { display: inline-flex; align-items: center; gap: 1rem; background: var(--primary); color: var(--white); padding: 1rem 2rem; border-radius: 14px; margin-top: 1.5rem; }
+        .founder-avatar { width: 45px; height: 45px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1rem; color: var(--primary); }
+        .founder-info { text-align: right; }
+        .founder-info h4 { font-size: 0.95rem; font-weight: 800; }
+        .founder-info p { font-size: 0.7rem; color: rgba(255,255,255,0.8); margin: 0; }
+
+        .services { background: var(--light); position: relative; overflow: hidden; }
+        .services-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .services .section-header, .services .services-grid { position: relative; z-index: 2; }
+        .services-grid { max-width: 900px; margin: 0 auto; }
+        .service-card { background: var(--white); border-radius: 12px; margin-bottom: 0.8rem; overflow: hidden; border: 1px solid rgba(0,0,0,0.04); transition: var(--transition); position: relative; z-index: 2; }
+        .service-card:hover { box-shadow: 0 5px 20px rgba(0,0,0,0.06); }
+        .service-header { display: flex; align-items: center; gap: 1rem; padding: 1.2rem 1.5rem; cursor: pointer; transition: var(--transition); }
+        .service-header:hover { background: rgba(201,168,76,0.03); }
+        .service-icon { width: 45px; height: 45px; min-width: 45px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+        .service-card:nth-child(1) .service-icon { background: rgba(15,44,78,0.08); color: var(--primary); }
+        .service-card:nth-child(2) .service-icon { background: rgba(201,168,76,0.12); color: var(--accent); }
+        .service-card:nth-child(3) .service-icon { background: rgba(16,185,129,0.1); color: var(--success); }
+        .service-card:nth-child(4) .service-icon { background: rgba(239,68,68,0.08); color: #ef4444; }
+        .service-card:nth-child(5) .service-icon { background: rgba(99,102,241,0.1); color: #6366f1; }
+        .service-card:nth-child(6) .service-icon { background: rgba(245,158,11,0.1); color: #f59e0b; }
+        .service-card:nth-child(7) .service-icon { background: rgba(14,165,233,0.1); color: #0ea5e9; }
+        .service-card:nth-child(8) .service-icon { background: rgba(168,85,247,0.1); color: #a855f7; }
+        .service-card:nth-child(9) .service-icon { background: rgba(236,72,153,0.1); color: #ec4899; }
+        .service-card:nth-child(10) .service-icon { background: rgba(20,184,166,0.1); color: #14b8a6; }
+        .service-info { flex: 1; text-align: right; }
+        .service-info h3 { font-size: 0.95rem; color: var(--primary); font-weight: 700; }
+        .service-info p { color: var(--text-light); font-size: 0.8rem; margin: 0; }
+        .service-arrow { color: var(--accent); font-size: 0.9rem; transition: var(--transition); }
+        .service-card.active .service-arrow { transform: rotate(180deg); }
+        .service-details { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--light); }
+        .service-card.active .service-details { max-height: 400px; }
+        .service-details-inner { padding: 1rem 1.5rem 1.5rem; }
+        .service-details ul { list-style: none; }
+        .service-details li { padding: 0.4rem 0; color: var(--text-light); font-size: 0.85rem; position: relative; padding-right: 1.3rem; border-bottom: 1px solid rgba(0,0,0,0.04); }
+        .service-details li:last-child { border-bottom: none; }
+        .service-details li::before { content: '✓'; position: absolute; right: 0; color: var(--accent); font-weight: 700; }
+
+        .consult-cta { background: var(--accent); padding: 3rem 5%; text-align: center; position: relative; overflow: hidden; }
+        .consult-cta-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .consult-cta-content { position: relative; z-index: 2; }
+        .consult-cta h2 { font-size: clamp(1.2rem, 3vw, 1.6rem); color: var(--primary); font-weight: 900; margin-bottom: 0.5rem; }
+        .consult-cta p { color: rgba(15,44,78,0.8); font-size: 0.95rem; margin-bottom: 1.2rem; }
+        .consult-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--primary); color: var(--white); padding: 0.8rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: var(--transition); border: none; cursor: pointer; font-family: inherit; }
+        .consult-btn:hover { background: var(--dark); transform: translateY(-2px); }
+
+        .partners { background: var(--white); padding: 2rem 5%; position: relative; overflow: hidden; }
+        .partners-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .partners-header, .partners-scroll { position: relative; z-index: 2; }
+        .partners-header { text-align: center; margin-bottom: 1.2rem; }
+        .partners-header h3 { font-size: 0.9rem; color: var(--text-light); font-weight: 600; }
+        .partners-scroll { display: flex; gap: 1rem; overflow-x: auto; padding: 0.5rem; scrollbar-width: none; }
+        .partners-scroll::-webkit-scrollbar { display: none; }
+        .partner-item { min-width: 140px; padding: 0.8rem 1rem; background: var(--light); border-radius: 10px; text-align: center; border: 1px solid rgba(0,0,0,0.04); transition: var(--transition); }
+        .partner-item:hover { background: rgba(201,168,76,0.08); border-color: rgba(201,168,76,0.2); }
+        .partner-item span { font-size: 0.75rem; font-weight: 700; color: var(--primary); }
+
+        .testimonials { background: var(--light); position: relative; overflow: hidden; }
+        .testimonials-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .testimonials .section-header, .testimonials .testimonials-grid { position: relative; z-index: 2; }
+        .testimonials-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
+        .testimonial-card { background: var(--white); border-radius: 14px; padding: 1.2rem; transition: var(--transition); border: 1px solid transparent; position: relative; z-index: 2; }
+        .testimonial-card:hover { border-color: rgba(201,168,76,0.2); box-shadow: 0 8px 25px rgba(0,0,0,0.06); }
+        .testimonial-text { color: var(--text); font-size: 0.82rem; line-height: 1.8; margin-bottom: 0.8rem; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 0.6rem; }
+        .testimonial-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary); display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 0.85rem; }
+        .testimonial-info h4 { color: var(--primary); font-size: 0.82rem; font-weight: 700; }
+        .testimonial-info span { color: var(--text-light); font-size: 0.7rem; }
+        .stars { color: var(--accent); font-size: 0.7rem; margin-top: 0.1rem; }
+
+        .comments { background: var(--white); padding: 3rem 5%; position: relative; overflow: hidden; }
+        .comments-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .comments .section-header, .comments .comments-container { position: relative; z-index: 2; }
+        .comments-container { max-width: 700px; margin: 0 auto; }
+        .comment-form { background: var(--light); border-radius: 14px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .comment-form h3 { color: var(--primary); font-size: 1.1rem; font-weight: 800; margin-bottom: 1rem; }
+        .comment-form .form-group { margin-bottom: 0.8rem; }
+        .comment-form label { display: block; color: var(--primary); font-weight: 700; font-size: 0.8rem; margin-bottom: 0.25rem; }
+        .comment-form input, .comment-form textarea { width: 100%; padding: 0.7rem; border: 2px solid #e2e8f0; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.9rem; transition: var(--transition); }
+        .comment-form input:focus, .comment-form textarea:focus { outline: none; border-color: var(--accent); }
+        .comment-form textarea { min-height: 80px; resize: vertical; }
+        .comment-submit { background: var(--accent); color: var(--primary); border: none; padding: 0.7rem 1.5rem; border-radius: 10px; font-family: 'Cairo', sans-serif; font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .comment-submit:hover { background: var(--accent-light); }
+        .comments-list { display: flex; flex-direction: column; gap: 1rem; }
+        .comment-item { background: var(--light); border-radius: 12px; padding: 1rem; border-right: 3px solid var(--accent); }
+        .comment-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.5rem; }
+        .comment-avatar { width: 35px; height: 35px; border-radius: 50%; background: var(--primary); color: var(--white); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; }
+        .comment-name { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+        .comment-date { color: var(--text-light); font-size: 0.7rem; margin-right: auto; }
+        .comment-text { color: var(--text-light); font-size: 0.85rem; line-height: 1.7; }
+        .comment-empty { text-align: center; color: var(--text-light); padding: 2rem; font-size: 0.9rem; }
+
+        .contact { background: var(--light); position: relative; overflow: hidden; }
+        .contact-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=1920&h=1080&fit=crop') center/cover; opacity: 0.5; z-index: 0; }
+        .contact .section-header, .contact .contact-grid { position: relative; z-index: 2; }
+        .contact-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+        .contact-info h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.6rem; font-weight: 800; }
+        .contact-info > p { color: var(--text-light); margin-bottom: 1.5rem; font-size: 0.9rem; }
+        .contact-item { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 1rem; }
+        .contact-item i { width: 42px; height: 42px; min-width: 42px; background: var(--primary); color: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+        .contact-item h4 { color: var(--primary); font-size: 0.85rem; font-weight: 700; }
+        .contact-item p { color: var(--text-light); font-size: 0.8rem; margin: 0; }
+        .contact-item a { color: var(--primary); text-decoration: none; font-weight: 600; transition: var(--transition); }
+        .contact-item a:hover { color: var(--accent); }
+        .map-container { margin-top: 1.2rem; border-radius: 14px; overflow: hidden; border: 2px solid rgba(201,168,76,0.15); }
+        .map-container iframe { width: 100%; height: 200px; border: none; display: block; }
+        .contact-form { background: var(--white); border-radius: 16px; padding: 1.5rem; }
+        .form-group { margin-bottom: 1rem; }
+        .form-group label { display: block; color: var(--primary); font-weight: 700; font-size: 0.8rem; margin-bottom: 0.3rem; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.7rem 0.9rem; border: 2px solid #e2e8f0; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.9rem; color: var(--text); transition: var(--transition); background: var(--white); }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+        .form-group textarea { min-height: 80px; resize: vertical; }
+        .submit-btn { width: 100%; padding: 0.85rem; background: var(--accent); color: var(--primary); border: none; border-radius: 10px; font-family: 'Cairo', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+        .submit-btn:hover { background: var(--accent-light); transform: translateY(-2px); }
+        .form-message { padding: 0.8rem; border-radius: 10px; margin-top: 0.7rem; font-weight: 600; display: none; text-align: center; font-size: 0.85rem; }
+        .form-message.success { background: rgba(16,185,129,0.1); color: var(--success); border: 1px solid rgba(16,185,129,0.3); display: block; }
+        .form-message.error { background: rgba(239,68,68,0.1); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); display: block; }
+
+        .footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 2.5rem 5% 1rem; position: relative; overflow: hidden; }
+        .footer-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop') center/cover; opacity: 0.4; z-index: 0; }
+        .footer-grid, .footer-bottom { position: relative; z-index: 2; }
+        .footer-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; margin-bottom: 1.5rem; }
+        .footer-brand .logo { margin-bottom: 0.8rem; }
+        .footer-brand p { font-size: 0.8rem; line-height: 1.8; margin-bottom: 0.8rem; }
+        .social-links { display: flex; gap: 0.5rem; }
+        .social-links a { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,0.08); color: var(--white); display: flex; align-items: center; justify-content: center; text-decoration: none; transition: var(--transition); font-size: 0.9rem; }
+        .social-links a:hover { background: var(--accent); color: var(--primary); }
+        .footer-col h4 { color: var(--white); font-size: 0.9rem; margin-bottom: 0.8rem; font-weight: 700; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 0.4rem; }
+        .footer-col a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.78rem; transition: var(--transition); }
+        .footer-col a:hover { color: var(--accent); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.8rem; text-align: center; font-size: 0.75rem; }
+
+        .whatsapp-float { position: fixed; bottom: 1.2rem; left: 1.2rem; z-index: 999; width: 50px; height: 50px; border-radius: 50%; background: #25d366; color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; text-decoration: none; box-shadow: 0 6px 20px rgba(37,211,102,0.4); transition: var(--transition); border: none; cursor: pointer; font-family: inherit; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+
+        @media (max-width: 1024px) {
+            .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+            .contact-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+            .hero-stats { gap: 1.2rem; }
+        }
+
+        .mobile-menu { position: fixed; top: 0; right: -100%; width: 75%; max-width: 280px; height: 100vh; background: var(--primary); z-index: 1001; padding: 4rem 1.5rem 1.5rem; transition: var(--transition); }
+        .mobile-menu.active { right: 0; }
+        .mobile-menu-close { position: absolute; top: 1rem; left: 1rem; background: none; border: none; color: var(--white); font-size: 1.2rem; cursor: pointer; }
+        .mobile-menu ul { list-style: none; }
+        .mobile-menu li { margin-bottom: 0.8rem; }
+        .mobile-menu a { color: var(--white); text-decoration: none; font-size: 0.9rem; font-weight: 600; display: block; padding: 0.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .mobile-menu a:hover { color: var(--accent); }
+        .mobile-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; opacity: 0; visibility: hidden; transition: var(--transition); }
+        .mobile-overlay.active { opacity: 1; visibility: visible; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        <div class="preloader-logo">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L90 25 L90 55 C90 75 50 95 50 95 C50 95 10 75 10 55 L10 25 Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+                <circle cx="50" cy="50" r="20" stroke="#c9a84c" stroke-width="2" fill="none"/>
+                <circle cx="50" cy="50" r="8" fill="#c9a84c"/>
+            </svg>
+        </div>
+        <div class="preloader-text">المكتب الاستشاري للمراجعة والمحاسبة</div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="#" class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 8 L88 26 L88 54 C88 72 50 92 50 92 C50 92 12 72 12 54 L12 26 Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+                    <circle cx="50" cy="50" r="18" stroke="#c9a84c" stroke-width="2" fill="none"/>
+                    <circle cx="50" cy="50" r="7" fill="#c9a84c"/>
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-name">المكتب الاستشاري</span>
+                <span class="logo-sub">للمراجعة والمحاسبة</span>
+            </div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#services">خدماتنا</a></li>
+            <li><a href="#contact">اتصل بنا</a></li>
+            <li><a href="#contact" class="nav-cta">استشارة مجانية</a></li>
+        </ul>
+        <button class="mobile-toggle" id="mobileToggle"><i class="fas fa-bars"></i></button>
+    </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="mobileMenuClose"><i class="fas fa-times"></i></button>
+    <ul>
+        <li><a href="#home" class="mobile-link">الرئيسية</a></li>
+        <li><a href="#about" class="mobile-link">من نحن</a></li>
+        <li><a href="#services" class="mobile-link">خدماتنا</a></li>
+        <li><a href="#contact" class="mobile-link">اتصل بنا</a></li>
+    </ul>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <div class="hero-badge fade-in">
+            <i class="fas fa-shield-alt"></i>
+            <span>منذ عام 2000 — 25 سنة من الخبرة</span>
+        </div>
+        <h1 class="hero-title fade-in delay-1">
+            خبرة محاسبية...<br>و<span class="highlight">حلول ضريبية متكاملة</span>
+        </h1>
+        <p class="hero-desc fade-in delay-2">
+            المكتب الاستشاري للمراجعة والمحاسبة يقدم حلولاً متكاملة تساعد أصحاب الأعمال على تحقيق الامتثال الضريبي واتخاذ القرارات المالية السليمة منذ عام 2000.
+        </p>
+        <div class="hero-btns fade-in delay-3">
+            <a href="#contact" class="btn btn-primary"><i class="fas fa-calendar-check"></i> احجز استشارة مجانية</a>
+            <button onclick="openWhatsApp()" class="btn btn-outline" style="border:none;cursor:pointer;font-family:inherit;display:inline-flex;"><i class="fab fa-whatsapp"></i> تواصل عبر واتساب</button>
+        </div>
+        <div class="hero-stats fade-in delay-4">
+            <div class="stat-item">
+                <span class="stat-num">25+</span>
+                <span class="stat-label">سنة خبرة</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">500+</span>
+                <span class="stat-label">عميل ناجح</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">10</span>
+                <span class="stat-label">خدمة متخصصة</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-num">13</span>
+                <span class="stat-label">جهة حكومية</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+    <div class="about-bg"></div>
+    <div class="section-header fade-in">
+        <span class="section-label">من نحن</span>
+        <h2 class="section-title">شريكك الموثوق منذ عام 2000</h2>
+        <p class="section-desc">خبرة ربع قرن في خدمات المحاسبة والمراجعة والاستشارات الضريبية</p>
+    </div>
+    <div class="about-content fade-in">
+        <p>المكتب الاستشاري للمراجعة والمحاسبة متخصص في خدمات المحاسبة والمراجعة والاستشارات الضريبية وتأسيس الشركات. نقدم حلولاً مالية متكاملة تساعد أصحاب الأعمال على تحقيق الامتثال الضريبي واتخاذ القرارات المالية السليمة.</p>
+        <p>من خلال فريق متخصص وخبرة عملية في مختلف القطاعات التجارية والصناعية والخدمية، نضمن لكم خدمة احترافية تلبي جميع احتياجاتكم المالية منذ عام 2000.</p>
+        <div class="about-founder">
+            <div class="founder-avatar">ع</div>
+            <div class="founder-info">
+                <h4>عمرو قطب</h4>
+                <p>محاسب قانوني وخبير ضرائب</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+    <div class="services-bg"></div>
+    <div class="section-header fade-in">
+        <span class="section-label">خدماتنا</span>
+        <h2 class="section-title">حلول متكاملة لكل احتياجاتك</h2>
+        <p class="section-desc">اضغط على أي خدمة لمعرفة التفاصيل الكاملة</p>
+    </div>
+    <div class="services-grid">
+        <div class="service-card fade-in">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-calculator"></i></div>
+                <div class="service-info">
+                    <h3>الخدمات الضريبية</h3>
+                    <p>إعداد الإقرارات الضريبية، ضريبة القيمة المضافة، فتح ملفات ضريبية</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>إعداد وتقديم الإقرارات الضريبية للأشخاص والشركات</li>
+                        <li>إعداد وتقديم إقرارات ضريبة القيمة المضافة (VAT)</li>
+                        <li>فتح ملفات ضريبية للشركات والأفراد</li>
+                        <li>مراجعة العوائد الضريبية والتأكد من صحتها</li>
+                        <li>التعامل مع الفواتير الإلكترونية</li>
+                        <li>التواصل مع الوزارات المختصة والتسويات الضريبية</li>
+                        <li>تقديم الاعتراضات على التقديرات الضريبية</li>
+                        <li>متابعة ملفات الضريبة العقارية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-1">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-search-dollar"></i></div>
+                <div class="service-info">
+                    <h3>الفحص الضريبي</h3>
+                    <p>فحص الإقرارات، فحص السجلات، التمثيل أمام الضرائب</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>فحص الإقرارات الضريبية قبل التقديم</li>
+                        <li>فحص السجلات المحاسبية والتأكد من توافقها</li>
+                        <li>فحص الفواتير الضريبية والتأكد من صحتها</li>
+                        <li>فحص العقود من الناحية الضريبية</li>
+                        <li>التمثيل أمام مصلحة الضرائب</li>
+                        <li>تقديم الاعتراضات على التقديرات الضريبية</li>
+                        <li>متابعة التسويات الضريبية</li>
+                        <li>إعداد التقارير الضريبية الشاملة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-2">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-building"></i></div>
+                <div class="service-info">
+                    <h3>تأسيس الشركات</h3>
+                    <p>استشارات قانونية، تأسيس وتسويات، عقود التأسيس</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>تقديم الاستشارات القانونية والإجرائية للشركات</li>
+                        <li>تأسيس الشركات وتسوياتها في هيئة الاستثمار</li>
+                        <li>إنهاء إجراءات التأسيس لدى هيئة الاستثمار</li>
+                        <li>إعداد وصياغة عقود التأسيس وتحويل عقود الشركات</li>
+                        <li>زيادة أو تخفيض رأس المال</li>
+                        <li>إضافة أو خروج الشركاء وتغيير النشاط</li>
+                        <li>تصفية الشركات وإنهاء إجراءات التصفية</li>
+                        <li>استخراج السجل التجاري والبطاقة الضريبية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="service-info">
+                    <h3>السجل التجاري والغرفة التجارية</h3>
+                    <p>استخراج وتجديد السجل، تعديل البيانات، استخراج المبسوط</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>استخراج وتجديد السجل التجاري</li>
+                        <li>تعديل بيانات السجل التجاري (النشاط – العنوان – رأس المال – الشركاء)</li>
+                        <li>استخراج رسوم من السجل التجاري</li>
+                        <li>استخراج مبسوط من السجل التجاري</li>
+                        <li>تجديد العضوية في الغرفة التجارية</li>
+                        <li>تعديل بيانات العضوية في الغرفة التجارية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-1">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-ship"></i></div>
+                <div class="service-info">
+                    <h3>الاستيراد والتصدير</h3>
+                    <p>تجهيز المستندات، تحديث البطاقات، تخليص البيانات</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>حجز الدورات التدريبية للمصدرين والمستوردين</li>
+                        <li>تجهيز المستندات المطلوبة لقيد المنشآت</li>
+                        <li>تحديث بطاقات الاستيراد والتصدير</li>
+                        <li>تخليص بيانات البطاقات والسجلات</li>
+                        <li>إضافة أو تحويل الأنشطة التجارية</li>
+                        <li>متابعة إجراءات الاستيراد والتصدير</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-2">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-industry"></i></div>
+                <div class="service-info">
+                    <h3>السجل الصناعي والرخص الصناعية</h3>
+                    <p>استخراج وتجديد السجل الصناعي، شهادات اتحاد الصناعات</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>استخراج وتجديد السجل الصناعي</li>
+                        <li>استخراج شهادات إجراءات التسجيل أمام اتحاد الصناعات</li>
+                        <li>إنهاء الإجراءات الخاصة بالمصانع والمنشآت الصناعية</li>
+                        <li>تقديم الاستشارات المتعلقة بالسجل الصناعي</li>
+                        <li>متابعة إجراءات الحصول على الرخص الصناعية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+                <div class="service-info">
+                    <h3>المنظومة الإلكترونية</h3>
+                    <p>تفعيل الفاتورة الإلكترونية، استخراج وتحديث Token</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>تفعيل الفاتورة الإلكترونية Portal</li>
+                        <li>استخراج وتحديث Token</li>
+                        <li>إصدار وإرسال الفواتير الإلكترونية</li>
+                        <li>متابعة فواتير البيع والشراء على المنظومة</li>
+                        <li>مراجعة العوائد وإعداد الفواتير</li>
+                        <li>إضافة وتحديث أكواد الأصناف</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-1">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-hands-helping"></i></div>
+                <div class="service-info">
+                    <h3>التأمينات الاجتماعية</h3>
+                    <p>فتح الملفات التأمينية، تسجيل العاملين، استمارات التأمينات</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>فتح الملفات التأمينية للشركات والمنشآت</li>
+                        <li>تسجيل العاملين لدى الهيئة القومية للتأمين الاجتماعي</li>
+                        <li>تحويل المؤمن عليهم وإضافة الموظفين الجدد</li>
+                        <li>إعداد وإرسال استمارات التأمينات</li>
+                        <li>إنهاء إجراءات التأمين والاستقطاعات</li>
+                        <li>استخراج وتجديد الأوراق التأمينية</li>
+                        <li>متابعة المخالفات والتسويات التأمينية</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in delay-2">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-trademark"></i></div>
+                <div class="service-info">
+                    <h3>العلامات التجارية</h3>
+                    <p>تسجيل العلامات، البحث المسبق، حجز وصيانة الأسماء التجارية</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>تسجيل العلامات التجارية</li>
+                        <li>البحث المسبق عن العلامات التجارية</li>
+                        <li>حجز وصيانة الأسماء التجارية</li>
+                        <li>تقديم ومعاينة طلبات التسجيل</li>
+                        <li>مراجعة إجراءات النشر والتسجيل النهائي</li>
+                        <li>متابعة كافة المعاملات أمام مكاتب القوى العاملة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="service-card fade-in">
+            <div class="service-header" onclick="toggleService(this)">
+                <div class="service-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="service-info">
+                    <h3>القوى العاملة</h3>
+                    <p>متابعة المعاملات أمام مكاتب القوى العاملة</p>
+                </div>
+                <i class="fas fa-chevron-down service-arrow"></i>
+            </div>
+            <div class="service-details">
+                <div class="service-details-inner">
+                    <ul>
+                        <li>متابعة كافة المعاملات أمام مكاتب القوى العاملة</li>
+                        <li>استخراج وتجديد تصاريح العمل</li>
+                        <li>تسجيل العمالة لدى القوى العاملة</li>
+                        <li>متابعة إجراءات التفتيش العمالي</li>
+                        <li>إعداد العقود واللوائح الخاصة بالعمالة</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONSULT CTA -->
+<section class="consult-cta">
+    <div class="consult-cta-bg"></div>
+    <div class="consult-cta-content fade-in">
+        <h2>استشارتك الأولى مجانية — دع خبراءنا يرشدونك نحو النجاح المالي</h2>
+        <p>فريق عمرو قطب جاهز لمساعدتك في جميع احتياجاتك المحاسبية والضريبية</p>
+        <button onclick="openWhatsApp()" class="consult-btn"><i class="fab fa-whatsapp"></i> احصل على استشارتك المجانية الآن</button>
+    </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners">
+    <div class="partners-bg"></div>
+    <div class="partners-header">
+        <h3>نتعامل مع كافة الجهات الحكومية والرسمية</h3>
+    </div>
+    <div class="partners-scroll">
+        <div class="partner-item"><span>هيئة الاستثمار</span></div>
+        <div class="partner-item"><span>مصلحة الضرائب</span></div>
+        <div class="partner-item"><span>السجل التجاري</span></div>
+        <div class="partner-item"><span>الغرف التجارية</span></div>
+        <div class="partner-item"><span>اتحاد الصناعات</span></div>
+        <div class="partner-item"><span>التأمينات الاجتماعية</span></div>
+        <div class="partner-item"><span>القوى العاملة</span></div>
+        <div class="partner-item"><span>هيئة الرقابة على الصادرات</span></div>
+        <div class="partner-item"><span>جهاز تنمية التجارة</span></div>
+        <div class="partner-item"><span>الشهر العقاري</span></div>
+        <div class="partner-item"><span>المواصفات والجودة</span></div>
+        <div class="partner-item"><span>وزارة المالية</span></div>
+        <div class="partner-item"><span>البنك المركزي</span></div>
+    </div>
+</section>
+<!-- TESTIMONIALS -->
+<section class="section testimonials" id="testimonials">
+    <div class="testimonials-bg"></div>
+    <div class="section-header fade-in">
+        <span class="section-label">آراء العملاء</span>
+        <h2 class="section-title">ماذا يقول عملاؤنا عنا</h2>
+        <p class="section-desc">ثقة مئات الشركات والأفراد هي شهادة نعتز بها</p>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">"تعاملنا مع المكتب الاستشاري لأكثر من 5 سنوات، والخدمة دائماً ممتازة. عمرو قطب محترف جداً ويقدم استشارات قيمة."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">أ</div>
+                <div class="testimonial-info">
+                    <h4>أحمد محمود</h4>
+                    <span>شركة التقنية الحديثة</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in delay-1">
+            <p class="testimonial-text">"أفضل مكتب محاسبة في القاهرة. الخدمات الضريبية دقيقة والتقارير واضحة. أنصح كل صاحب شركة بالتعامل معهم."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">م</div>
+                <div class="testimonial-info">
+                    <h4>محمد علي</h4>
+                    <span>مجموعة النور التجارية</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in delay-2">
+            <p class="testimonial-text">"ساعدونا في تأسيس شركتنا من الصفر. الاستشارات المالية كانت محورية في نجاح شركتنا. شكراً عمرو قطب."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">س</div>
+                <div class="testimonial-info">
+                    <h4>سارة أحمد</h4>
+                    <span>متجر بيتك الإلكتروني</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in">
+            <p class="testimonial-text">"الفحص الضريبي اللي عملوه لشركتنا كان دقيق جداً وساعدنا نتجنب مخالفات كبيرة. فريق محترف وموثوق."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">خ</div>
+                <div class="testimonial-info">
+                    <h4>خالد سامي</h4>
+                    <span>شركة الأمل للصناعة</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-card fade-in delay-1">
+            <p class="testimonial-text">"خدمة التأمينات الاجتماعية ممتازة. خلصوا كل معاملاتنا بسرعة وكفاءة. عمرو قطب راجل محترم وامين."</p>
+            <div class="testimonial-author">
+                <div class="testimonial-avatar">ف</div>
+                <div class="testimonial-info">
+                    <h4>فاطمة حسن</h4>
+                    <span>مصنع النسيج المصري</span>
+                    <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMMENTS -->
+<section class="section comments" id="comments">
+    <div class="comments-bg"></div>
+    <div class="section-header fade-in">
+        <span class="section-label">تعليقات العملاء</span>
+        <h2 class="section-title">شاركنا رأيك</h2>
+        <p class="section-desc">اكتب تعليقك وسيظهر فوراً على الموقع</p>
+    </div>
+    <div class="comments-container fade-in">
+        <div class="comment-form">
+            <h3>أضف تعليقك</h3>
+            <div class="form-group">
+                <label>الاسم *</label>
+                <input type="text" id="commentName" placeholder="أدخل اسمك" required>
+            </div>
+            <div class="form-group">
+                <label>التعليق *</label>
+                <textarea id="commentText" placeholder="اكتب تعليقك هنا..." required></textarea>
+            </div>
+            <button class="comment-submit" onclick="addComment()"><i class="fas fa-paper-plane"></i> إرسال التعليق</button>
+        </div>
+        <div class="comments-list" id="commentsList">
+            <div class="comment-empty">لا توجد تعليقات بعد. كن أول من يعلق!</div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact" id="contact">
+    <div class="contact-bg"></div>
+    <div class="section-header fade-in">
+        <span class="section-label">اتصل بنا</span>
+        <h2 class="section-title">نحن هنا لمساعدتك</h2>
+        <p class="section-desc">تواصل معنا الآن واحصل على استشارة مجانية من خبرائنا</p>
+    </div>
+    <div class="contact-grid">
+        <div class="contact-info fade-in">
+            <h3>معلومات التواصل</h3>
+            <p>نحن متواجدون لخدمتك من السبت إلى الخميس، من الساعة 9 صباحاً حتى 5 مساءً.</p>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                    <h4>العنوان</h4>
+                    <p>53 شارع متحف المطرية، مساكن حلمية الزيتون، عين شمس، القاهرة</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                    <h4>الهاتف</h4>
+                    <p><a href="tel:01116158786">0111 615 8786</a></p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-mobile-alt"></i>
+                <div>
+                    <h4>الموبايل / واتساب</h4>
+                    <p><a href="https://wa.me/201116158786" target="_blank">0111 615 8786</a></p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <div>
+                    <h4>البريد الإلكتروني</h4>
+                    <p><a href="mailto:amr.qutb@almoktab.com">amr.qutb@almoktab.com</a></p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-clock"></i>
+                <div>
+                    <h4>ساعات العمل</h4>
+                    <p>السبت - الخميس: 9:00 ص - 5:00 م</p>
+                </div>
+            </div>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3452.789!2d31.3251136!3d30.1187526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzDCsDA3JzA3LjUiTiAzMcKwMTknMzAuNCJF!5e0!3m2!1sar!2seg!4v1700000000000!5m2!1sar!2seg" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div style="margin-top:0.8rem; text-align:center;">
+                <a href="https://maps.app.goo.gl/tiWqT6HHXDJnhwa18?g_st=aw" target="_blank" style="display:inline-flex; align-items:center; gap:0.5rem; background:var(--accent); color:var(--primary); padding:0.6rem 1.2rem; border-radius:50px; text-decoration:none; font-weight:700; font-size:0.85rem; transition:var(--transition);">
+                    <i class="fas fa-map-marked-alt"></i> فتح الموقع على Google Maps
+                </a>
+            </div>
+        </div>
+        <div class="contact-form fade-in delay-2">
+            <form id="contactForm" action="https://formspree.io/f/xnqevwdr" method="POST">
+                <div class="form-group">
+                    <label>الاسم الكامل *</label>
+                    <input type="text" name="name" placeholder="أدخل اسمك الكامل" required>
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني *</label>
+                    <input type="email" name="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الجوال</label>
+                    <input type="tel" name="phone" placeholder="01xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>نوع الخدمة *</label>
+                    <select name="service" required>
+                        <option value="">اختر الخدمة المطلوبة</option>
+                        <option value="tax">الخدمات الضريبية</option>
+                        <option value="audit">الفحص الضريبي</option>
+                        <option value="company">تأسيس الشركات</option>
+                        <option value="commercial">السجل التجاري والغرفة التجارية</option>
+                        <option value="import">الاستيراد والتصدير</option>
+                        <option value="industrial">السجل الصناعي والرخص الصناعية</option>
+                        <option value="electronic">المنظومة الإلكترونية</option>
+                        <option value="social">التأمينات الاجتماعية</option>
+                        <option value="trademark">العلامات التجارية</option>
+                        <option value="labor">القوى العاملة</option>
+                        <option value="consult">استشارة عامة</option>
+                        <option value="other">أخرى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>رسالتك</label>
+                    <textarea name="message" placeholder="اكتب تفاصيل طلبك هنا..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> إرسال الطلب</button>
+                <div class="form-message" id="formMessage"></div>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-bg"></div>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 8 L88 26 L88 54 C88 72 50 92 50 92 C50 92 12 72 12 54 L12 26 Z" stroke="#c9a84c" stroke-width="3" fill="none"/>
+                        <circle cx="50" cy="50" r="18" stroke="#c9a84c" stroke-width="2" fill="none"/>
+                        <circle cx="50" cy="50" r="7" fill="#c9a84c"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">المكتب الاستشاري</span>
+                    <span class="logo-sub">للمراجعة والمحاسبة</span>
+                </div>
+            </a>
+            <p>المكتب الاستشاري للمراجعة والمحاسبة — خبرة محاسبية وحلول ضريبية متكاملة منذ عام 2000.</p>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61577792010809" target="_blank" title="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" title="تويتر"><i class="fab fa-twitter"></i></a>
+                <a href="#" title="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" title="إنستغرام"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div class="footer-col">
+            <h4>روابط سريعة</h4>
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#contact">اتصل بنا</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>خدماتنا</h4>
+            <ul>
+                <li><a href="#services">الخدمات الضريبية</a></li>
+                <li><a href="#services">الفحص الضريبي</a></li>
+                <li><a href="#services">تأسيس الشركات</a></li>
+                <li><a href="#services">الاستشارات</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>تواصل معنا</h4>
+            <ul>
+                <li><a href="tel:01116158786">0111 615 8786</a></li>
+                <li><a href="https://wa.me/201116158786" target="_blank">0111 615 8786 (واتساب)</a></li>
+                <li><a href="mailto:amr.qutb@almoktab.com">amr.qutb@almoktab.com</a></li>
+                <li><a href="#">القاهرة، مصر</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2000 - 2026 المكتب الاستشاري للمراجعة والمحاسبة. جميع الحقوق محفوظة.</p>
+    </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<button onclick="openWhatsApp()" class="whatsapp-float" title="تواصل عبر واتساب" style="border:none;cursor:pointer;font-family:inherit;">
+    <i class="fab fa-whatsapp"></i>
+</button>
+
+<script>
+// ===== WhatsApp =====
+function openWhatsApp() {
+    const phone = '201116158786';
+    const message = encodeURIComponent('مرحباً، أريد الاستفسار عن خدماتكم');
+    window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+}
+
+// Preloader
+window.addEventListener('load', () => {
+    setTimeout(() => { document.getElementById('preloader').classList.add('hidden'); }, 1500);
+});
+
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+});
+
+// Mobile menu
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+const mobileMenuClose = document.getElementById('mobileMenuClose');
+const mobileLinks = document.querySelectorAll('.mobile-link');
+
+function openMenu() { mobileMenu.classList.add('active'); mobileOverlay.classList.add('active'); document.body.style.overflow = 'hidden'; }
+function closeMenu() { mobileMenu.classList.remove('active'); mobileOverlay.classList.remove('active'); document.body.style.overflow = ''; }
+
+mobileToggle.addEventListener('click', openMenu);
+mobileMenuClose.addEventListener('click', closeMenu);
+mobileOverlay.addEventListener('click', closeMenu);
+mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+// Scroll animations
+const fadeElements = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); } });
+}, { threshold: 0.1 });
+fadeElements.forEach(el => observer.observe(el));
+
+// Toggle service accordion
+function toggleService(header) {
+    const card = header.parentElement;
+    const isActive = card.classList.contains('active');
+    document.querySelectorAll('.service-card').forEach(c => c.classList.remove('active'));
+    if (!isActive) card.classList.add('active');
+}
+
+// Comments
+let comments = [];
+
+function addComment() {
+    const nameInput = document.getElementById('commentName');
+    const textInput = document.getElementById('commentText');
+    const name = nameInput.value.trim();
+    const text = textInput.value.trim();
+
+    if (!name || !text) {
+        alert('يرجى ملء الاسم والتعليق');
+        return;
+    }
+
+    const comment = {
+        name: name,
+        text: text,
+        date: new Date().toLocaleDateString('ar-EG')
+    };
+
+    comments.push(comment);
+    renderComments();
+    nameInput.value = '';
+    textInput.value = '';
+}
+
+function renderComments() {
+    const list = document.getElementById('commentsList');
+    if (comments.length === 0) {
+        list.innerHTML = '<div class="comment-empty">لا توجد تعليقات بعد. كن أول من يعلق!</div>';
+        return;
+    }
+
+    list.innerHTML = comments.map(c => `
+        <div class="comment-item">
+            <div class="comment-header">
+                <div class="comment-avatar">${c.name.charAt(0)}</div>
+                <span class="comment-name">${c.name}</span>
+                <span class="comment-date">${c.date}</span>
+            </div>
+            <div class="comment-text">${c.text}</div>
+        </div>
+    `).join('');
+}
+
+// Form handling
+const contactForm = document.getElementById('contactForm');
+const formMessage = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(contactForm);
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+            formMessage.className = 'form-message success';
+            formMessage.innerHTML = '<i class="fas fa-check-circle"></i> تم إرسال طلبك بنجاح! سنتواصل معك خلال 24 ساعة.';
+            contactForm.reset();
+        } else {
+            throw new Error('Network error');
+        }
+    } catch (error) {
+        formMessage.className = 'form-message error';
+        formMessage.textContent = 'حدث خطأ، يرجى المحاولة مرة أخرى أو التواصل عبر الواتساب.';
+    }
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+});
+</script>
+
+</body>
+</html>
